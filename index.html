@@ -1397,6 +1397,98 @@
         filter: none !important;
       }
     }
+  
+    /* ===== Glass bottom tab bar (mobile only) ===== */
+    .glass-tabs { display: none; }
+    @media (max-width: 819.98px) {
+      body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+      .floating-bag-btn { display: none; }
+      .toast-banner { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+      .invite-card { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+
+      .glass-tabs {
+        position: fixed;
+        z-index: 44;
+        left: 50%;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        width: min(420px, calc(100% - 24px));
+        height: 66px;
+        padding: 6px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-radius: 26px 26px 26px 12px;
+        background: rgba(251, 248, 243, 0.66);
+        border: 1px solid rgba(255, 253, 249, 0.7);
+        box-shadow: 0 14px 34px rgba(44, 35, 29, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px) saturate(150%);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
+      }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .glass-tabs { background: rgba(251, 248, 243, 0.96); }
+      }
+      .glass-tabs-pill {
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 6px;
+        width: calc((100% - 12px) / 4);
+        border-radius: 20px 20px 20px 8px;
+        background: rgba(124, 88, 64, 0.13);
+        border: 1px solid rgba(124, 88, 64, 0.22);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        transform: translateX(calc(var(--i, 0) * 100%));
+        opacity: 0;
+        transition: transform 420ms var(--ease-feather), opacity 260ms var(--ease-feather);
+        pointer-events: none;
+      }
+      .glass-tabs[data-active] .glass-tabs-pill { opacity: 1; }
+      .glass-tab {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 54px;
+        border-radius: 20px;
+        color: rgba(44, 35, 29, 0.66);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 220ms var(--ease-feather), transform 220ms var(--ease-feather);
+      }
+      .glass-tab svg { transition: transform 320ms var(--ease-feather); }
+      .glass-tab[aria-current="true"] { color: var(--pine); }
+      .glass-tab[aria-current="true"] svg { transform: translateY(-2px); }
+      .glass-tab:active { transform: scale(0.94); }
+      .glass-tab:focus-visible { outline: 2px solid var(--pine); outline-offset: -2px; }
+      .glass-badge {
+        position: absolute;
+        top: 5px;
+        left: calc(50% + 6px);
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--matcha);
+        color: var(--feather);
+        font-size: 0.68rem;
+        font-weight: 700;
+        line-height: 18px;
+        text-align: center;
+        box-shadow: 0 0 0 2px rgba(251, 248, 243, 0.9);
+      }
+      .glass-badge.is-empty { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glass-tabs-pill, .glass-tab, .glass-tab svg { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1642,6 +1734,15 @@
       </div>
     </div>
   </footer>
+
+  <!-- Glass bottom tabs (mobile) -->
+  <nav class="glass-tabs" id="glassTabs" aria-label="Quick navigation">
+    <span class="glass-tabs-pill" aria-hidden="true"></span>
+    <a href="#menu" class="glass-tab" data-section="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 4v2M11 4v2"/></svg><span data-i18n="navMenu">Menu</span></a>
+    <a href="#events" class="glass-tab" data-section="events"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span data-i18n="navEvents">Events</span></a>
+    <a href="#visit" class="glass-tab" data-section="visit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span data-i18n="navVisit">Visit</span></a>
+    <button type="button" class="glass-tab" id="tabBagBtn" aria-label="Open Order Bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 11H7L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span data-i18n="tabBag">Bag</span><span class="glass-badge is-empty" id="tabBagCount">0</span></button>
+  </nav>
 
   <!-- Floating Order Bag Button -->
   <button type="button" class="floating-bag-btn" id="floatingBagBtn" aria-label="Order Bag">
@@ -2194,6 +2295,7 @@
         navMenu: "Menu",
         navEvents: "Events",
         navVisit: "Visit",
+        tabBag: "Bag",
         orderBag: "Order Bag",
         orderNow: "Order now",
         visitUs: "Visit us",
@@ -2293,6 +2395,7 @@
         navMenu: "Menu",
         navEvents: "Acara",
         navVisit: "Lokasi",
+        tabBag: "Beg",
         orderBag: "Beg Pesanan",
         orderNow: "Pesan sekarang",
         visitUs: "Kunjungi kami",
@@ -2392,6 +2495,7 @@
         navMenu: "菜单",
         navEvents: "活动",
         navVisit: "门店位置",
+        tabBag: "订单袋",
         orderBag: "订单袋",
         orderNow: "立即点单",
         visitUs: "前往门店",
@@ -3235,6 +3339,8 @@
       const t = I18N[lang];
 
       document.getElementById("navBagCount").textContent = String(totalCount);
+      const tabBagCount = document.getElementById("tabBagCount");
+      if (tabBagCount) { tabBagCount.textContent = String(totalCount); tabBagCount.classList.toggle("is-empty", totalCount === 0); }
       document.getElementById("floatingBagCount").textContent = String(totalCount);
       document.getElementById("floatingBagTotal").textContent = `RM ${totals.total.toFixed(2)}`;
       document.getElementById("floatingBagLabel").textContent = t.orderBag;
@@ -4139,6 +4245,32 @@
 
       document.getElementById("navBagBtn").addEventListener("click", openBagDrawer);
       document.getElementById("floatingBagBtn").addEventListener("click", openBagDrawer);
+      document.getElementById("tabBagBtn").addEventListener("click", openBagDrawer);
+
+      // Glass tab bar: highlight the section currently in view
+      (function () {
+        const bar = document.getElementById("glassTabs");
+        if (!bar) return;
+        const tabs = Array.from(bar.querySelectorAll("a.glass-tab[data-section]"));
+        const sections = tabs.map((t) => document.getElementById(t.dataset.section));
+        let ticking = false;
+        function update() {
+          ticking = false;
+          const line = window.innerHeight * 0.4;
+          let idx = -1;
+          sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= line) idx = i; });
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
+          tabs.forEach((t, i) => t.setAttribute("aria-current", i === idx ? "true" : "false"));
+          if (idx >= 0) { bar.style.setProperty("--i", idx); bar.setAttribute("data-active", ""); }
+          else { bar.removeAttribute("data-active"); }
+          const pill = bar.querySelector(".glass-tabs-pill");
+          if (pill) pill.style.setProperty("--i", Math.max(idx, 0));
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        update();
+      })();
       document.getElementById("closeBagBtn").addEventListener("click", closeBagDrawer);
       document.getElementById("closeCustomiseBtn").addEventListener("click", closeCustomiseModal);
       document.getElementById("closeReceiptBtn").addEventListener("click", closeReceiptModal);
